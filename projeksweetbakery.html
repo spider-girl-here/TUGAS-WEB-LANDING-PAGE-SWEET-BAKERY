@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Bakery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', sans-serif;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px 0;
+            backdrop-filter: blur(5px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        button:active {
+            transform: scale(0.95); 
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 5%;
+            align-items: center;
+        }
+
+        .nav-right-container {
+            display: flex;
+            align-items: center;
+            gap: 25px; /* Jarak antar menu, visitor, dan keranjang */
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar h1 {
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: black;
+            font-weight: 700;
+            padding-bottom: 4px;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .logo{
+            font-family: fantasy;
+            font-size: 35px;
+            color: #8B4513;
+        }
+
+        nav ul{
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active,
+        nav ul li a:focus {
+            color: #f1a854;
+        }
+
+        nav ul li a.active::after,
+        nav ul li a:focus::after,
+        nav ul li a:hover::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 3px;
+            background: #f1a854;
+            border-radius: 10px;
+        }
+
+        .visitor-btn {
+            background: #ee66b8;
+            color: #333;
+            padding: 10px 18px;
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            font-weight: bold;
+            white-space: nowrap;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .visitor-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+        }
+
+        .cart-icon-container {
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            background: #F5EFEB;
+            padding: 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+            margin-right: 100px;
+        }
+
+        .cart-icon-container:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .cart-icon {
+            font-size: 20px;
+            display: block;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #FF5E62, #FF9966);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(255,94,98,0.4);
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            background: #f5f5dc;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: black;
+            padding: 20px;
+            border-bottom-left-radius: 100% 50px;
+            border-bottom-right-radius: 100% 50px;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .hero-left {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-right img {
+            max-width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            object-fit: cover; 
+            object-position: center; 
+            clip-path: circle(45% at center);
+
+            transform: scale(1.2);
+
+            animation: slideInRight 1s ease-out 0.5s both, pulse-glow 2s ease-in-out 1.5s infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-right img:hover {
+            transform: scale(1.05) rotate(5deg);
+            animation: rotateGlow 0.5s ease-in-out;
+        }
+
+        .badge-best-seller {
+            position: absolute;
+            top: 100px;
+            right: 265px;
+            background: #ee66b8;
+            color: black;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+            animation: slideDown 5s ease-out forwards;
+        }
+
+        @keyframes slideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #ee66b8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: clamp(0.9rem, 2vw, 16px);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 3s both, bounce-float 2s ease-in-out 4s infinite;
+        }
+
+        .save-btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 16px rgba(255, 107, 107, 0.4);
+        }
+
+        @keyframes bounce-float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .hero-left h1 {
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            animation: bounceIn 1.5s ease-out, glowPulse 2s ease-in-out 1.5s infinite;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #8B4513;
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        .hero-left p {
+            margin-bottom: 50px;
+            line-height: 1.6;
+            animation: slideInLeft 1s ease-out 0.5s both, glow-shine 2.5s ease-in-out 2s infinite;
+            font-size: clamp(1rem, 3vw, 1.6rem);
+            font-weight: 300;
+            color: #654321;
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        .hero button {
+            padding: 10px 20px;
+            background: #ee66b8;
+            border: none;
+            color: black;
+            border-radius: 20px;
+            animation: fadeInUp 1s ease-out 2s both, buttonPulse 2s ease-in-out 3s infinite;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .hero button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(222, 184, 135, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow-shine {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(227, 101, 85, 0.5);
+                color: #654321;
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(217, 43, 43, 0.8), 0 0 30px rgba(255, 150, 50, 0.6);
+                color: #8B4513;
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 180, 100, 0.3), 0 4px 15px rgba(0,0,0,0.1);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 150, 50, 0.6), 0 6px 20px rgba(0,0,0,0.2);
+            }
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                background: pink;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            50% {
+                background: #ee66b8;
+                box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4);
+            }
+        }
+
+        @keyframes rotateGlow {
+            0% {
+                transform: scale(1.05) rotate(0deg);
+                box-shadow: 0 0 30px rgba(255, 150, 50, 0.6), 0 6px 20px rgba(0,0,0,0.2);
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+                box-shadow: 0 0 50px rgba(255, 200, 100, 0.8), 0 10px 30px rgba(0,0,0,0.3);
+            }
+            100% {
+                transform: scale(1.05) rotate(360deg);
+                box-shadow: 0 0 30px rgba(255, 150, 50, 0.6), 0 6px 20px rgba(0,0,0,0.2);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(50px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05) translateY(-10px);
+            }
+            70% {
+                transform: scale(0.9) translateY(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(139, 69, 19, 0.5), 0 0 20px rgba(139, 69, 19, 0.3);
+                color: #8B4513;
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 140, 0, 0.8), 0 0 30px rgba(255, 165, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4);
+                color: #D2691E;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        #produk {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(180deg, #fff9f0 0%, #fffbf5 100%);
+        }
+
+        #produk h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: 700;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .menu-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #ffffff 0%, #fffbf5 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            animation: scaleIn 0.6s ease-out backwards;
+        }
+
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .menu-item:nth-child(4) { animation-delay: 0.4s; }
+        .menu-item:nth-child(5) { animation-delay: 0.5s; }
+        .menu-item:nth-child(6) { animation-delay: 0.6s; }
+        .menu-item:nth-child(7) { animation-delay: 0.7s; }
+        .menu-item:nth-child(8) { animation-delay: 0.8s; }
+        .menu-item:nth-child(9) { animation-delay: 0.9s; }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,200,100,0.2) 0%, rgba(255,150,50,0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.2), 0 0 30px rgba(255,200,100,0.15);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.15) rotate(2deg);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .menu-info {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-info h4 {
+            margin: 5px 0;
+            color: #8B4513;
+            min-height: 50px;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .menu-item:hover .menu-info h4 {
+            color: #ff6b6b;
+        }
+
+        .menu-info p {
+            color: #e67e22;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            color: #f6c142;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        .rating:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 10px rgba(246, 193, 66, 0.5));
+        }
+
+        .rating .stars {
+            display: inline-flex;
+            gap: 2px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .rating .stars span {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .rating .stars span:hover {
+            transform: scale(1.2);
+            text-shadow: 0 0 5px #f6c142;
+        }
+
+        .rating-text {
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .rating-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .rating-modal.show {
+            display: flex;
+        }
+
+        .rating-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rating-modal h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .rating-modal p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .rating-stars-input {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .rating-stars-input span {
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: #ddd;
+            transition: all 0.2s ease;
+        }
+
+        .rating-stars-input span:hover,
+        .rating-stars-input span.active {
+            color: #f6c142;
+            text-shadow: 0 0 8px #f6c142;
+            transform: scale(1.3);
+        }
+
+        .rating-modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .rating-modal-buttons button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .rating-modal-buttons .btn-submit {
+            background: #ff69b4;
+            color: white;
+        }
+
+        .rating-modal-buttons .btn-submit:hover {
+            background: #ff1493;
+            transform: translateY(-2px);
+        }
+
+        .rating-modal-buttons .btn-cancel {
+            background: #ddd;
+            color: #333;
+        }
+
+        .rating-modal-buttons .btn-cancel:hover {
+            background: #bbb;
+        }
+
+        .menu-item button {
+            background: linear-gradient(135deg, #ee66b8 0%, #d03c95 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 3;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .menu-item:nth-child(1) button { animation-delay: 0.2s; }
+        .menu-item:nth-child(2) button { animation-delay: 0.3s; }
+        .menu-item:nth-child(3) button { animation-delay: 0.4s; }
+        .menu-item:nth-child(4) button { animation-delay: 0.5s; }
+        .menu-item:nth-child(5) button { animation-delay: 0.6s; }
+        .menu-item:nth-child(6) button { animation-delay: 0.7s; }
+        .menu-item:nth-child(7) button { animation-delay: 0.8s; }
+        .menu-item:nth-child(8) button { animation-delay: 0.9s; }
+        .menu-item:nth-child(9) button { animation-delay: 1s; }
+
+        .menu-item button:hover {
+            background: linear-gradient(135deg, #eb66a3 0%, #eb66a3 100%);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .menu-item button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        #totalPenjualan {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .penjualan-box p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 520px) {
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid wheat;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cart-header h3 {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .close-cart {
+            font-size: 32px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: red;
+            transform: rotate(90deg);
+        }
+
+        .cart-body-scroll {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .cart-body-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .cart-body-scroll::-webkit-scrollbar-thumb {
+            background-color: #E1D6CD;
+            border-radius: 10px;
+        }
+
+        .cart-items-list {
+            margin-bottom: 25px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #FAF6F0;
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-detail {
+            flex-grow: 1;
+        }
+
+        .cart-item-detail h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-detail p {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-qty {
+            background-color: #FAF6F0;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .btn-qty:hover {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .qty-num {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #FF5E62;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-remove:hover {
+            text-decoration: underline;
+        }
+
+        .checkout-form-container {
+            background-color: #FDFBF7;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px dashed var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .checkout-form-container h4 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #E1D6CD;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: var(--white);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139,90,43,0.1);
+        }
+
+        .cart-footer {
+            border-top: 1px solid #F0EAE5;
+            padding-top: 20px;
+            background-color: var(--white);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(46,204,113,0.3);
+            transition: var(--transition);
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(46,204,113,0.4);
+        }
+
+        /* Modal Struk & QRIS */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .struk-container {
+            background-color: white;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 20px;
+            padding: 30px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .struk-header {
+            text-align: center;
+            border-bottom: 2px dashed #E1D6CD;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .struk-header h2 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .struk-meta {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .struk-section {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .struk-section h4 {
+            border-bottom: 1px solid #FAF6F0;
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .struk-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .qris-box {
+            text-align: center;
+            background: #FDFBF7;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #E1D6CD;
+            margin: 15px 0;
+        }
+
+        .qris-logo {
+            width: 120px;
+            margin-bottom: 8px;
+        }
+
+        .qris-code {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            border: 4px solid #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .btn-wa {
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            box-shadow: 0 5px 15px rgba(37,211,102,0.3);
+            transition: var(--transition);
+        }
+
+        .btn-wa:hover {
+            background-color: #1ebd58;
+            transform: translateY(-2px);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #FAF6F0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .visitor {
+            text-align: center;
+            padding: 10px 20px;
+            background: rgb(238, 205, 177);
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin: 10px auto;
+            width: fit-content;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .visitor:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 2500;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 300px;
+            max-height: 80%;
+            overflow-y: auto;
+            text-align: left;
+            z-index: 2600;
+            position: relative;
+        }
+
+        .popup-content button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .popup-content button:first-child {
+            background: green;
+            color: white;
+        }
+
+        .popup-content button:last-child {
+            background: red;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+            grid-template-columns: repeat(2, 1fr);
+            }
+
+            #penjualan-section > div > div {
+            grid-template-columns: 1fr;
+            }
+
+            .penjualan-list,
+            .chart-container {
+            max-height: 400px;
+            }
+        }
+
+        .penjualan-list {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        max-height: 600px;
+        overflow-y: auto;
+        }
+
+        .penjualan-list h3 {
+        color: #e67e22;
+        margin-bottom: 20px;
+        text-align: center;
+        }
+
+        .penjualan-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        margin: 8px 0;
+        background: wheat;
+        border-radius: 8px;
+        }
+
+        .penjualan-item span:first-child {
+        font-weight: bold;
+        color: #333;
+        }
+
+        .penjualan-item span:last-child {
+        background: #e67e22;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        }
+
+        .chart-container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+        }
+
+        .chart-container h3 {
+        color: #e67e22;
+        margin-bottom: 20px;
+        }
+
+        .chart-container canvas {
+        max-width: 100%;
+        max-height: 500px;
+        }
+
+        .footer {
+        background: linear-gradient(180deg, #2d1f1a, #3f2924);
+        padding: 60px 20px 30px;
+        font-family: Arial, sans-serif;
+        color: #f2e6d1;
+        }
+
+        .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(220px, 1fr));
+        gap: 30px;
+        text-align: left;
+        }
+
+        .footer-column {
+        background: rgba(255,255,255,0.08);
+        padding: 25px;
+        border-radius: 24px;
+        box-shadow: 0 18px 45px rgba(0,0,0,0.15);
+        backdrop-filter: blur(8px);
+        }
+
+        .footer-column h3,
+        .footer-column h4 {
+        margin-bottom: 15px;
+        color: #fff;
+        }
+
+        .footer-column p,
+        .footer-column small,
+        .footer-column li,
+        .footer-column a {
+        color: #d9c3a8;
+        }
+
+        .footer-column p {
+        line-height: 1.8;
+        margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        }
+
+        .footer-column ul li {
+        margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+        text-decoration: none;
+        color: #d9c3a8;
+        transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+        color: #ffd18a;
+        }
+
+        .footer-column .wa-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        padding: 12px 18px;
+        background: rgba(37, 211, 102, 0.18);
+        color: #fff;
+        border-radius: 15px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        }
+
+        .footer-column .wa-link:hover {
+        background: rgba(37, 211, 102, 0.35);
+        transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,0.12);
+        margin-top: 40px;
+        padding-top: 20px;
+        text-align: center;
+        font-size: 0.95rem;
+        color: rgba(242,230,209,0.75);
+        }
+
+        .footer-bottom span {
+        margin-left: 10px;
+        cursor: pointer;
+        color: rgba(242,230,209,0.75);
+        }
+
+        .footer-bottom span:hover {
+        color: #ffd18a;
+        }
+
+        @media (max-width: 900px) {
+        .footer-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .footer-column {
+            padding: 20px;
+        }
+        }
+
+        .bread-emoji {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .bread-emoji:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 2.5rem;
+        }
+
+        .bread-emoji:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            animation-delay: 0.5s;
+            font-size: 2rem;
+        }
+
+        .bread-emoji:nth-child(3) {
+            top: 60%;
+            left: 3%;
+            animation-delay: 1s;
+            font-size: 2.8rem;
+        }
+
+        .bread-emoji:nth-child(4) {
+            top: 50%;
+            right: 5%;
+            animation-delay: 1.5s;
+            font-size: 2.2rem;
+        }
+
+        .bread-emoji:nth-child(5) {
+            top: 15%;
+            left: 50%;
+            animation-delay: 2s;
+            font-size: 2.4rem;
+        }
+
+        .bread-emoji:nth-child(6) {
+            top: 70%;
+            right: 12%;
+            animation-delay: 0.3s;
+            font-size: 2.6rem;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 200, 100, 0.3);
+                filter: brightness(1);
+            }
+            50% {
+                text-shadow: 0 0 25px rgba(255, 150, 50, 0.6);
+                filter: brightness(1.1);
+            }
+        }
+
+        @keyframes buttonPop {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .btn-pesan {
+            cursor: pointer;
+            border: none;
+        }
+        
+</style>
+        </head>
+        <body>
+
+            <header>
+                <nav class="navbar">
+                    <div class="logo">🥐 Sweet Bakery</div>
+                    
+                    <div class="nav-right-container">
+                        <ul class="nav-links">
+                            <li><a href="#beranda">Beranda</a></li>
+                            <li><a href="#produk">Produk</a></li>
+                            <li><a href="#trenpenjualan">Tren Penjualan</a></li>
+                            <li><a href="#kontak">Kontak</a></li>
+                        </ul>
+                        <div class="visitor-btn">👥 <span id="visitorCount">370</span></div>
+                        <div class="cart-icon-container" id="cart-icon-btn">
+                            <span class="cart-icon">🛒</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <section id="beranda">
+                <section class="hero">
+                    <div class="bread-emoji">🥖</div>
+                    <div class="bread-emoji">🥐</div>
+                    <div class="bread-emoji">🥖</div>
+                    <div class="bread-emoji">🥐</div>
+                    <div class="bread-emoji">🥖</div>
+                    <div class="bread-emoji">🥐</div>
+                    <div class="hero-left">
+                        <h1>Cita Rasa Klasik,<br>Kualitas Terbaik</h1>
+                        <p>Bikin Harimu Lebih Manis😋</p>
+                        <button class="hero-btn" id="btn-Pesan" onclick="document.getElementById('produk').scrollIntoView({ behavior: 'smooth'})">PESAN SEKARANG</button>
+                    </div>
+                    <div class="hero-right">
+                        <img src="images.html/Classic Italian Tiramisu Recipe_ Creamy Coffee Indulgence - Prepare N Serve.jpg" alt="Dessert Tiramisu Premium" onclick="tambahKeKeranjang(10)" style="cursor: pointer;">
+                        <div class="badge-best-seller">Best Seller</div>
+                        <button class="save-btn" onclick="tambahKeKeranjang(10)">Dessert Tiramisu Premium - 20.000</button>
+                    </div>
+                </section>
+            </section>
+
+            <section id="produk">  
+                <div class="menu-container">
+                    <h2>Kategori Menu</h2>
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <img src="images.html/Donuts.jpg" alt="Cake">
+                            <div class="menu-info"><h4>Donat Manis / Box</h4><p>Rp.35.000</p><div class="rating" data-product="Donat Manis" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(1)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/download (1).jpg" alt="Cake">
+                            <div class="menu-info"><h4>Macaroon Pelangi / Box</h4><p>Rp.32.000</p><div class="rating" data-product="Macaroon Pelangi" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(2)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/Chocolate Almond Croissants.jpg" alt="Cake">
+                            <div class="menu-info"><h4>Croissant Cokelat Almond / 2 Pcs</h4><p>Rp.15.000</p><div class="rating" data-product="Croissant Cokelat Almond" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(3)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/ChatGPT Image 6 Mei 2026, 14.07.45.png" alt="Cake">
+                            <div class="menu-info"><h4>Roti Babka Nutella / Pcs</h4><p>Rp.10.000</p><div class="rating" data-product="Roti Babka Nutella" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(4)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/ChatGPT Image 6 Mei 2026, 13.59.08.png" alt="Cake">
+                            <div class="menu-info"><h4>Cromboloni Cokelat / Pcs</h4><p>Rp.10.000</p><div class="rating" data-product="Cromboloni Cokelat" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(5)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/ChatGPT Image 6 Mei 2026, 13.51.50.png" alt="Cake">
+                            <div class="menu-info"><h4>Roti Hati Krim Stroberi / Pcs</h4><p>Rp.8.000</p><div class="rating" data-product="Roti Hati Krim Stroberi" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(6)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/Brown Butter Cinnamon Rolls.jpg" alt="Cake">
+                            <div class="menu-info"><h4>Roti Gulung Manis Mentega / Pcs</h4><p>Rp.8.000</p><div class="rating" data-product="Roti Gulung Manis Mentega" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(7)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/𖥔༌ ᰷ 🎸𖥔༌ ᰷.jpg" alt="Cake">
+                            <div class="menu-info"><h4>Roti Krim Stroberi Lembut / Pcs</h4><p>Rp.6.000</p><div class="rating" data-product="Roti Krim Stroberi Lembut" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(8)">Pesan</button>
+                        </div>
+                        <div class="menu-item">
+                            <img src="images.html/ChatGPT Image 6 Mei 2026, 14.13.20.png" alt="Cake">
+                            <div class="menu-info"><h4>Cupcake Choco Crunch / Pcs</h4><p>Rp.5.000</p><div class="rating" data-product="Cupcake Choco Crunch" role="button" tabindex="0"></div></div>
+                            <button onclick="tambahKeKeranjang(9)">Pesan</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="trenpenjualan">
+                    <section id="penjualan-section" style="background: wheat; padding: 80px 20px;">
+                    <div style="max-width: 1200px; margin: 0 auto;">
+                        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 50px; color: #333;">📊 Laporan Penjualan</h2>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+                            <div class="penjualan-list">
+                                <h3>📈 Daftar Penjualan</h3>
+                                <div id="penjualanListContainer"></div>
+                                <div style="margin-top: 20px; text-align: center; border-top: 2px solid #e67e22; padding-top: 15px;">
+                                    <p><strong>Total Penjualan:</strong></p>
+                                    <p style="font-size: 28px; color: #e67e22; font-weight: bold;"><span id="totalPenjualanQty">0</span> Unit</p>
+                                    <p style="font-size: 20px; color: #333; font-weight: bold;">Rp <span id="totalPenjualanHarga">0</span></p>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <h3>📊 Grafik Penjualan</h3>
+                                <canvas id="chartPenjualan" width="300" height="250"></canvas>
+                                <div style="margin-top: 20px;">
+                                    <button onclick="resetData()" style="width: 100%; padding: 12px; background: #e67e22; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s;">🔄 Reset Data</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </section>
+                </section>
+
+                <div id="ratingModal" class="rating-modal">
+                    <div class="rating-modal-content">
+                        <h3>⭐ Beri Rating</h3>
+                        <p id="ratingProductName"></p>
+                        <div class="rating-stars-input" id="starsInput"></div>
+                        <div class="rating-modal-buttons">
+                            <button class="btn-submit" onclick="submitRating(); this.closest('.modal.popup, div[class*=\']').style.display='none';" class="btn-kirim">Kirim Rating</button>
+                            <button class="btn-cancel" onclick="closeRatingModal()">Batal</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-sidebar" id="cart-sidebar">
+                    <div class="cart-header">
+                        <h3>Keranjang Anda</h3>
+                        <button class="close-cart" id="close-cart-btn">&times;</button>
+                    </div>
+                    
+                    <div class="cart-body-scroll">
+                        <div class="cart-items-list" id="cart-items-list"></div>
+
+                        <!-- Form Data Pembeli -->
+                        <div class="checkout-form-container">
+                            <h4>📋 Data Pengiriman / Pembeli</h4>
+                            <div class="form-group">
+                                <label for="buyer-name">Nama Lengkap</label>
+                                <input type="text" id="buyer-name" placeholder="Contoh: Budi Santoso">
+                            </div>
+                            <div class="form-group">
+                                <label for="buyer-phone">Nomor WhatsApp</label>
+                                <input type="tel" id="buyer-phone" placeholder="Contoh: 08123456789">
+                            </div>
+                            <div class="form-group">
+                                <label for="buyer-address">Alamat Pengiriman</label>
+                                <textarea id="buyer-address" rows="3" placeholder="Tuliskan alamat lengkap pengiriman rumah Anda..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            <span>Subtotal:</span>
+                            <span id="cart-total-price">Rp 0</span>
+                        </div>
+                        <button class="btn-checkout" onclick="prosesCheckout()">Checkout & Buat Struk</button>
+                    </div>
+                </div>
+
+                <!-- Modal Struk Pembayaran & QRIS -->
+                <div class="modal" id="struk-modal">
+                    <div class="struk-container">
+                        <button class="close-modal" onclick="tutupModal()">&times;</button>
+                        
+                        <div class="struk-header">
+                            <h2>Sweet Bakery</h2>
+                            <p>Nota Pembelian Pemesanan Online</p>
+                            <div class="struk-meta" id="struk-date">Kamis, 15 Mei 2026</div>
+                        </div>
+
+                        <div class="struk-section">
+                            <h4>Pelanggan:</h4>
+                            <div class="struk-row"><span>Nama:</span><span id="st-name">-</span></div>
+                            <div class="struk-row"><span>No. WA:</span><span id="st-phone">-</span></div>
+                            <div class="struk-row"><span>Alamat:</span><span id="st-address" style="text-align:right; max-width:60%; font-size:12px;">-</span></div>
+                        </div>
+
+                        <div class="struk-section">
+                            <h4>Rincian Produk:</h4>
+                            <div id="st-items">
+                                <!-- Dinamis dimasukkan via JS -->
+                            </div>
+                        </div>
+
+                        <div class="struk-section" style="border-top: 1px dashed #E1D6CD; padding-top: 10px;">
+                            <div class="struk-row" style="font-weight: 800; font-size: 16px;">
+                                <span>Total Bayar:</span>
+                                <span id="st-total" style="color: var(--primary);">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Box QRIS Otomatis -->
+                        <div class="qris-box">
+                            <img src="c:\Users\AGNESYA CALISTA P\OneDrive\Pictures\WhatsApp Image 2026-05-18 at 19.49.42.jpeg" 
+                            alt="QRIS" 
+                            style="width: 100%; max-width: 200px; height: auto; display: block; margin: 0 auto; object-fit: contain;">
+                            <p style="font-size: 11px; color: var(--gray); margin-top: 5px;">Silakan scan kode QRIS di atas untuk melakukan pembayaran aman.</p>
+                        </div>
+
+                        <button class="btn-wa" onclick="kirimWhatsApp()">
+                            Kirim Orderan ke WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <section id="kontak">
+                    <footer class="footer">
+                    <div class="footer-content">
+                        <div class="footer-column">
+                            <h3>🥐 Sweet Bakery</h3>
+                            <p>Manisnya momen, nyata di setiap gigitan. Temukan roti dan kue premium yang selalu fresh setiap hari.</p>
+                            <p><small>Inspirasi rasa terbuat dari bahan terbaik dan sentuhan hangat kami.</small></p>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4>Kontak</h4>
+                            <p>📧 agnescalista04@gmail.com</p>
+                            <p>📞 +62 813 5351 5472</p>
+                            <a href="https://wa.me/6281353515472" target="_blank" class="wa-link">
+                                <span style="font-size: 24px;">💬</span> Chat via WhatsApp
+                            </a>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4>Link Cepat</h4>
+                            <ul>
+                                <li><a href="#beranda">Beranda</a></li>
+                                <li><a href="#produk">Produk</a></li>
+                                <li><a href="#kontak">Kontak</a></li>
+                                <li><a href="#penjualan-section">Laporan Penjualan</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 Sweet Bakery. Semua Hak Dilindungi.</p>
+                    </div>
+                    </footer>
+                </section>
+
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+                <script>
+
+                    let keranjang = [];
+                    const noWhatsAppToko = "6281353515472"; 
+
+                    const dataProduk = [
+                        { id: 1, nama: "Donat Manis", harga: 35000, img: "images.html/Donuts.jpg", kategori: "donat" },
+                        { id: 2, nama: "Macaroon Pelangi", harga: 32000, img: "images.html/download (1).jpg", kategori: "macaroon" },
+                        { id: 3, nama: "Croissant Cokelat Almond", harga: 15000, img: "images.html/Chocolate Almond Croissants.jpg", kategori: "croissant" },
+                        { id: 4, nama: "Roti Babka Nutella", harga: 10000, img: "images.html/ChatGPT Image 6 Mei 2026, 14.07.45.png", kategori: "roti" },
+                        { id: 5, nama: "Cromboloni Cokelat", harga: 10000, img: "images.html/ChatGPT Image 6 Mei 2026, 13.59.08.png", kategori: "roti" },
+                        { id: 6, nama: "Roti Hati Krim Stroberi", harga: 8000, img: "images.html/ChatGPT Image 6 Mei 2026, 13.51.50.png", kategori: "roti" },
+                        { id: 7, nama: "Roti Gulung Manis Mentega", harga: 8000, img: "images.html/Brown Butter Cinnamon Rolls.jpg", kategori: "roti" },
+                        { id: 8, nama: "Roti Krim Stroberi Lembut", harga: 6000, img: "images.html/𖥔༌ ᰷ 🎸𖥔༌ ᰷.jpg", kategori: "roti" },
+                        { id: 9, nama: "Cupcake Choco Crunch", harga: 5000, img: "images.html/ChatGPT Image 6 Mei 2026, 14.13.20.png", kategori: "cake" },
+                        { id: 10, nama: "Dessert Tiramisu Premium", harga: 20000, img: "images.html/Classic Italian Tiramisu Recipe_ Creamy Coffee Indulgence - Prepare N Serve.jpg", kategori: "dessert" }
+                    ];
+
+                    const productsContainer = document.getElementById('products-container');
+                    const cartSidebar = document.getElementById('cart-sidebar');
+                    const cartIconBtn = document.getElementById('cart-icon-btn');
+                    const closeCartBtn = document.getElementById('close-cart-btn');
+                    const cartItemsList = document.getElementById('cart-items-list');
+                    const cartCount = document.getElementById('cart-count');
+                    const cartTotalPrice = document.getElementById('cart-total-price');
+                    const strukModal = document.getElementById('struk-modal');
+
+                    function tampilkanProduk(listProduk) {
+                        productsContainer.innerHTML = "";
+                        if (listProduk.length === 0) {
+                            productsContainer.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--gray);">Produk tidak ditemukan.</p>`;
+                            return;
+                        }
+                        listProduk.forEach(produk => {
+                            const card = `
+                                <div class="menu-container">
+                                    <div class="menu-grid">
+                                        <img src="${produk.img}" alt="${produk.nama}" class="product-img">
+                                    </div>
+                                    <div class="menu-item">
+                                        <h3 class="product-title">${produk.nama}</h3>
+                                        <p class="product-price">Rp ${produk.harga.toLocaleString('id-ID')}</p>
+                                        <button class="btn-pesan" onclick="tambahKeKeranjang(${produk.id})">
+                                            <span>🛒</span> Tambah Ke Keranjang
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                            productsContainer.innerHTML += card;
+                        });
+                    }
+
+                    function filterKategori(kategori, tombolAktif) {
+                        const buttons = document.querySelectorAll('.btn-filter');
+                        buttons.forEach(btn => btn.classList.remove('active'));
+                        tombolAktif.classList.add('active');
+
+                        if (kategori === 'semua') {
+                            tampilkanProduk(dataProduk);
+                        } else {
+                            const hasilFilter = dataProduk.filter(p => p.kategori === kategori);
+                            tampilkanProduk(hasilFilter);
+                        }
+                    }
+
+                    cartIconBtn.addEventListener('click', () => cartSidebar.classList.add('open'));
+                    closeCartBtn.addEventListener('click', () => cartSidebar.classList.remove('open'));
+
+                    function tambahKeKeranjang(id) {
+                        const produkTerpilih = dataProduk.find(p => p.id === id);
+                        const itemAda = keranjang.find(item => item.id === id);
+
+                        if (itemAda) {
+                            itemAda.jumlah += 1;
+                        } else {
+                            keranjang.push({ ...produkTerpilih, jumlah: 1 });
+                        }
+
+                        perbaruiKeranjang();
+                        cartSidebar.classList.add('open');
+                    }
+
+                    function ubahJumlah(id, perubahan) {
+                        const item = keranjang.find(item => item.id === id);
+                        if (item) {
+                            item.jumlah += perubahan;
+                            if (item.jumlah <= 0) {
+                                hapusDariKeranjang(id);
+                                return;
+                            }
+                        }
+                        perbaruiKeranjang();
+                    }
+
+                    function hapusDariKeranjang(id) {
+                        keranjang = keranjang.filter(item => item.id !== id);
+                        perbaruiKeranjang();
+                    }
+
+                    function perbaruiKeranjang() {
+                        cartItemsList.innerHTML = "";
+                        let totalBarang = 0;
+                        let totalHarga = 0;
+
+                        if (keranjang.length === 0) {
+                            cartItemsList.innerHTML = `<p style="text-align: center; color: var(--gray); margin: 30px 0;">Keranjang belanja kosong.</p>`;
+                        } else {
+                            keranjang.forEach(item => {
+                                totalBarang += item.jumlah;
+                                totalHarga += item.harga * item.jumlah;
+
+                                const itemHTML = `
+                                    <div class="cart-item">
+                                        <img src="${item.img}" class="cart-item-img" alt="${item.nama}">
+                                        <div class="cart-item-detail">
+                                            <h4>${item.nama}</h4>
+                                            <p>Rp ${item.harga.toLocaleString('id-ID')}</p>
+                                            <div class="qty-controls">
+                                                <button class="btn-qty" onclick="ubahJumlah(${item.id}, -1)">-</button>
+                                                <span class="qty-num">${item.jumlah}</span>
+                                                <button class="btn-qty" onclick="ubahJumlah(${item.id}, 1)">+</button>
+                                            </div>
+                                        </div>
+                                        <button class="btn-remove" onclick="hapusDariKeranjang(${item.id})">Hapus</button>
+                                    </div>
+                                `;
+                                cartItemsList.innerHTML += itemHTML;
+                            });
+                        }
+
+                        cartCount.textContent = totalBarang;
+                        cartTotalPrice.textContent = "Rp " + totalHarga.toLocaleString('id-ID');
+                    }
+
+                    let grandTotalGlobal = 0;
+
+                    function prosesCheckout() {
+                        const nama = document.getElementById('buyer-name').value.trim();
+                        const phone = document.getElementById('buyer-phone').value.trim();
+                        const alamat = document.getElementById('buyer-address').value.trim();
+
+                        if (keranjang.length === 0) {
+                            alert("Ups, keranjang Anda masih kosong. Silakan pilih menu terfavorit Anda terlebih dahulu!");
+                            return;
+                        }
+                        if (!nama || !phone || !alamat) {
+                            alert("Mohon lengkapi Data Pembeli (Nama, WhatsApp, dan Alamat) terlebih dahulu untuk memproses pesanan.");
+                            return;
+                        }
+
+                        const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute:'2-digit' };
+                        document.getElementById('struk-date').textContent = new Date().toLocaleDateString('id-ID', opsiTanggal) + " WIB";
+
+                        document.getElementById('st-name').textContent = nama;
+                        document.getElementById('st-phone').textContent = phone;
+                        document.getElementById('st-address').textContent = alamat;
+
+                        const stItemsContainer = document.getElementById('st-items');
+                        stItemsContainer.innerHTML = "";
+                        let totalHarga = 0;
+
+                        keranjang.forEach(item => {
+                            const subtotal = item.harga * item.jumlah;
+                            totalHarga += subtotal;
+                            
+                            const row = `
+                                <div class="struk-row" style="font-size:13px; margin-bottom:4px;">
+                                    <span>${item.nama} (x${item.jumlah})</span>
+                                    <span>Rp ${subtotal.toLocaleString('id-ID')}</span>
+                                </div>
+                            `;
+                            stItemsContainer.innerHTML += row;
+                        });
+
+                        grandTotalGlobal = totalHarga;
+                        document.getElementById('st-total').textContent = "Rp " + totalHarga.toLocaleString('id-ID');
+
+                        const qrisAPI = `https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012012025010393102410=${totalHarga}`;
+                        document.getElementById('qris-image').src = qrisAPI;
+
+                        cartSidebar.classList.remove('open');
+                        strukModal.classList.add('open');
+                    }
+
+                    function tutupModal() {
+                        strukModal.classList.remove('open');
+                    }
+
+                    function kirimWhatsApp() {
+                        const nama = document.getElementById('buyer-name').value;
+                        const phone = document.getElementById('buyer-phone').value;
+                        const alamat = document.getElementById('buyer-address').value;
+
+                        let pesanText = `*Halo Sweet Bakery, Saya ingin Memesan!* 🥖🍰\n\n`;
+                        pesanText += `*--- DETAIL PELANGGAN ---*\n`;
+                        pesanText += `👤 *Nama:* ${nama}\n`;
+                        pesanText += `📞 *WhatsApp:* ${phone}\n`;
+                        pesanText += `📍 *Alamat Pengiriman:* ${alamat}\n\n`;
+                        pesanText += `*--- DAFTAR PESANAN ---*\n`;
+
+                        keranjang.forEach((item, index) => {
+                            pesanText += `${index + 1}. *${item.nama}* (x${item.jumlah}) -> Rp ${(item.harga * item.jumlah).toLocaleString('id-ID')}\n`;
+                        });
+
+                        pesanText += `\n💰 *TOTAL BAYAR:* Rp ${grandTotalGlobal.toLocaleString('id-ID')}\n`;
+                        pesanText += `💳 *METODE PEMBAYARAN:* Scan QRIS (Sudah di-Scan)\n\n`;
+                        pesanText += `Mohon segera diproses dan dikirimkan dengan hangat ya! Terima kasih. ✨`;
+
+                        const linkWA = `https://api.whatsapp.com/send?phone=${noWhatsAppToko}&text=${encodeURIComponent(pesanText)}`;
+                        
+                        keranjang = [];
+                        perbaruiKeranjang();
+                        document.getElementById('buyer-name').value = "";
+                        document.getElementById('buyer-phone').value = "";
+                        document.getElementById('buyer-address').value = "";
+                        tutupModal();
+                        
+                        window.open(linkWA, '_blank');
+                    }
+
+                    window.onload = function() {
+                        tampilkanProduk(dataProduk);
+                        handleVisitorCounter();
+                        inisialisasiDiagram();
+                    };
+
+                    window.onload = function() {
+                        tampilkanProduk(dataProduk);
+                        // handleVisitorCounter(); // matikan dulu jika belum ada fungsinya
+                        // inisialisasiDiagram();   // matikan dulu jika belum ada fungsinya
+                    };
+                </script>
+
+                <script>
+                let dataPenjualan = {
+                    'Donat Manis': 0,
+                    'Macaroon Pelangi': 0,
+                    'Croissant Cokelat Almond': 0,
+                    'Roti Babka Nutella': 0,
+                    'Cromboloni Cokelat': 0,
+                    'Dessert Tiramisu Premium': 0,
+                    'Roti Hati Krim Stroberi': 0,
+                    'Roti Gulung Manis Mentega': 0,
+                    'Roti Krim Stroberi Lembut': 0,
+                    'Cupcake Choco Crunch': 0
+                };
+
+                let hargaProduk = {
+                    'Donat Manis': 35000,
+                    'Macaroon Pelangi': 32000,
+                    'Croissant Cokelat Almond': 15000,
+                    'Roti Babka Nutella': 10000,
+                    'Cromboloni Cokelat': 10000,
+                    'Dessert Tiramisu Premium': 20000,
+                    'Roti Hati Krim Stroberi': 8000,
+                    'Roti Gulung Manis Mentega': 8000,
+                    'Roti Krim Stroberi Lembut': 6000,
+                    'Cupcake Choco Crunch': 5000
+                };
+
+                let ratingData = {
+                    'Donat Manis': { score: 4.9, reviews: 120, userRatings: [] },
+                    'Macaroon Pelangi': { score: 4.7, reviews: 85, userRatings: [] },
+                    'Croissant Cokelat Almond': { score: 4.8, reviews: 95, userRatings: [] },
+                    'Roti Babka Nutella': { score: 4.6, reviews: 70, userRatings: [] },
+                    'Cromboloni Cokelat': { score: 4.8, reviews: 102, userRatings: [] },
+                    'Dessert Tiramisu Premium': { score: 4.9, reviews: 135, userRatings: [] },
+                    'Roti Hati Krim Stroberi': { score: 4.7, reviews: 88, userRatings: [] },
+                    'Roti Gulung Manis Mentega': { score: 4.5, reviews: 60, userRatings: [] },
+                    'Roti Krim Stroberi Lembut': { score: 4.6, reviews: 54, userRatings: [] },
+                    'Cupcake Choco Crunch': { score: 4.4, reviews: 78, userRatings: [] }
+                };
+
+                let myChart = null;
+
+                function tampilkanProduk(listProduk) {
+                    // Cari semua div rating yang sudah lo buat manual di HTML
+                    const ratingElements = document.querySelectorAll('.menu-info .rating');
+                    
+                    ratingElements.forEach(el => {
+                        // Ambil nama produk dari attribute data-product
+                        const namaProduk = el.getAttribute('data-product');
+                        
+                        // Ambil data ratingnya dari objek ratingData
+                        const infoRating = ratingData[namaProduk];
+                        
+                        if (infoRating) {
+                            // Bikin visual bintang cetak (misal 4.8 dibulatkan jadi 5 bintang)
+                            let jumlahBintang = Math.round(infoRating.score);
+                            let bintangHTML = "";
+                            for (let i = 0; i < 5; i++) {
+                                if (i < jumlahBintang) {
+                                    bintangHTML += '<span style="color: #f1c40f; font-size: 16px;">★</span>'; // Bintang kuning mas
+                                } else {
+                                    bintangHTML += '<span style="color: #ccc; font-size: 16px;">★</span>'; // Bintang abu kosong
+                                }
+                            }
+                            
+                            // Atur gaya div rating asli agar bisa diklik (kursor tangan & pointer-events aktif)
+                            el.style.cursor = 'pointer';
+                            // Saat div rating diklik, dia akan memanggil fungsi buka modal bawaan web lo
+                            el.setAttribute('onclick', `openRatingModal('${namaProduk}')`);
+                            
+                            // Masukkan bintang + angka skor + jumlah ulasan
+                            el.innerHTML = `
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 5px; pointer-events: none;">
+                                    <div>${bintangHTML}</div>
+                                    <span style="font-size: 13px; font-weight: bold; color: #4a2e1b;">${infoRating.score.toFixed(1)}</span>
+                                    <span style="font-size: 11px; color: #7f8c8d;">(${infoRating.reviews})</span>
+                                </div>
+                            `;
+                        }
+                    });
+                }
+
+                function openRatingModal(namaProduk) {
+                    const modal = document.getElementById('ratingModal');
+                    const namaProdukTeks = document.getElementById('ratingProductName');
+                    const starsInputContainer = document.getElementById('starsInput');
+
+                    if (!modal) return;
+
+                    // Set nama produk di dalam modal
+                    if (namaProdukTeks) namaProdukTeks.textContent = namaProduk;
+
+                    // Bikin 5 opsi bintang interaktif di dalam modal untuk diklik user saat rating
+                    if (starsInputContainer) {
+                        starsInputContainer.innerHTML = "";
+                        for (let i = 1; i <= 5; i++) {
+                            starsInputContainer.innerHTML += `
+                                <span onclick="setRatingInput(${i})" class="star-input" data-value="${i}" style="font-size: 30px; cursor: pointer; color: #ccc; margin: 0 4px;">★</span>
+                            `;
+                        }
+                    }
+
+                    // Munculkan modalnya ke layar
+                    modal.classList.add('open');
+                    modal.style.display = "flex"; // Jaga-jaga kalau CSS lo pakai display block/flex untuk buka
+                }
+
+                // Fungsi pembantu saat user memilih jumlah bintang di dalam modal
+                let ratingDipilih = 5;
+                function setRatingInput(nilai) {
+                    ratingDipilih = nilai;
+                    const stars = document.querySelectorAll('#starsInput .star-input');
+                    stars.forEach(star => {
+                        const val = parseInt(star.getAttribute('data-value'));
+                        if (val <= nilai) {
+                            star.style.color = '#f1c40f'; // Kuning mas untuk bintang yang dipilih
+                        } else {
+                            star.style.color = '#ccc'; // Abu-abu untuk sisa bintangnya
+                        }
+                    });
+                }
+
+                function submitRating() {
+    // Ambil teks ulasan dari textarea (sesuaikan ID-nya dengan HTML kamu)
+                    const teksUlasan = document.getElementById('ulasanInput')?.value || ''; 
+
+                    // Validasi: Kalau belum pilih bintang sama sekali
+                    if (ratingDipilih === 0) {
+                        alert('Silakan pilih bintang terlebih dahulu sebelum mengirim!');
+                        return;
+                    }
+
+                    // Jika berhasil kekirim (tes pakai alert dulu)
+                    alert(`Rating Berhasil Dikirim!\nBintang: ${ratingDipilih}`);
+
+                    // --- LOGIKA SETELAH KEKIRIM ---
+                    // 1. Reset data rating kembali ke 0
+                    ratingDipilih = 0;
+                    if(document.getElementById('ulasanInput')) {
+                        document.getElementById('ulasanInput').value = ''; // Kosongkan isi ketikan
+                    }
+                    
+                    // 2. KUNCI UTAMA: Panggil fungsi ini agar pop-up menutup otomatis!
+                    closeRatingModal(); 
+                }
+
+                // Fungsi menutup modal rating
+                function closeRatingModal() {
+                    const modal = document.getElementById('ratingModal');
+                    if (modal) {
+                        modal.classList.remove('open');
+                        modal.style.display = "none";
+                    }
+                }
+
+                // FUNGSI UNTUK SAVE DATA PENJUALAN KE BROWSER
+                function simpanDataPenjualan() {
+                    localStorage.setItem('dataPenjualanBakery', JSON.stringify(dataPenjualan));
+                }
+
+                // FUNGSI UNTUK LOAD DATA PENJUALAN DARI BROWSER PAS DIBUKA
+                function muatDataPenjualan() {
+                    let savedData = localStorage.getItem('dataPenjualanBakery');
+                    if (savedData) {
+                        try {
+                            dataPenjualan = JSON.parse(savedData);
+                        } catch (e) {
+                            console.warn('Gagal memuat data penjualan:', e);
+                        }
+                    }
+                }
+
+                // 1. FUNGSI DIAGRAM
+                function inisialisasiDiagram() {
+                    const ctx = document.getElementById('chartPenjualan');
+                    if (!ctx) return;
+
+                    const labels = Object.keys(dataPenjualan);
+                    const dataValues = Object.values(dataPenjualan);
+
+                    if (myChart) {
+                        myChart.destroy();
+                    }
+
+                    myChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Jumlah Terjual (Unit)',
+                                data: dataValues,
+                                backgroundColor: '#e67e22',
+                                borderColor: '#d35400',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: { stepSize: 1 }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // 2. FUNGSI REFRESH TABEL LAPORAN
+                function perbaruiTampilanLaporan() {
+                    const container = document.getElementById('penjualanListContainer');
+                    if (!container) return;
+
+                    container.innerHTML = "";
+                    let totalQty = 0;
+                    let totalDuit = 0;
+
+                    for (let produk in dataPenjualan) {
+                        let qty = dataPenjualan[produk];
+                        let subtotal = qty * hargaProduk[produk];
+                        totalQty += qty;
+                        totalDuit += subtotal;
+
+                        if (qty > 0) {
+                            container.innerHTML += `
+                                <div class="laporan-item-btn" style="
+                                    display: flex; 
+                                    justify-content: space-between; 
+                                    align-items: center; 
+                                    padding: 14px 20px; 
+                                    margin-bottom: 12px; 
+                                    background-color: #fdf6ec; /* Warna krem susu/roti lembut */
+                                    border-left: 5px solid #8b5a2b; /* Warna cokelat tua khas tulisan Sweet Bakery */
+                                    border-radius: 10px; 
+                                    box-shadow: 0 4px 6px rgba(139, 90, 43, 0.1); /* Bayangan halus bernuansa cokelat */
+                                    transition: all 0.2s ease-in-out;
+                                    cursor: pointer;
+                                ">
+                                    <span style="color: #4a2e1b; font-size: 15px; font-family: sans-serif;">
+                                        <strong style="color: #4a2e1b;">${produk}</strong> 
+                                        <span style="color: #e67e22; font-weight: bold; margin-left: 8px;">(x${qty})</span>
+                                    </span>
+                                    <span style="color: #e67e22; font-weight: bold; font-size: 15px; font-family: sans-serif;">
+                                        Rp ${subtotal.toLocaleString('id-ID')}
+                                    </span>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    if (totalQty === 0) {
+                        container.innerHTML = `<p style="color:gray; text-align:center;">Belum ada data penjualan saat ini.</p>`;
+                    }
+
+                    if(document.getElementById('totalPenjualanQty')) document.getElementById('totalPenjualanQty').textContent = totalQty;
+                    if(document.getElementById('totalPenjualanHarga')) document.getElementById('totalPenjualanHarga').textContent = totalDuit.toLocaleString('id-ID');
+
+                    // KUNCI UTAMA: Setiap kali data di-update, langsung kunci ke localStorage!
+                    simpanDataPenjualan();
+                    inisialisasiDiagram();
+                }
+
+                // 3. FUNGSI RESET DATA
+                function resetData() {
+                    if (confirm("Apakah Anda yakin ingin menghapus semua data laporan penjualan?")) {
+                        for (let produk in dataPenjualan) {
+                            dataPenjualan[produk] = 0;
+                        }
+                        perbaruiTampilanLaporan();
+                    }
+                }
+
+                // 4. LOCAL STORAGE UNTUK RATING
+                function saveRatings() {
+                    localStorage.setItem('ratingData', JSON.stringify(ratingData));
+                }
+
+                function loadRatings() {
+                    let saved = localStorage.getItem('ratingData');
+                    if (saved) {
+                        try {
+                            let parsed = JSON.parse(saved);
+                            for (let product in ratingData) {
+                                if (parsed[product]) {
+                                    ratingData[product] = parsed[product];
+                                }
+                            }
+                        } catch (e) {
+                            console.warn('Gagal memuat rating:', e);
+                        }
+                    }
+                }
+
+                // Pemicu otomatis pas halaman web pertama kali dibuka
+                window.addEventListener('DOMContentLoaded', () => {
+                    loadRatings();
+                    muatDataPenjualan(); // Ambil data lama yang kesimpen di browser biar gak ilang!
+                    perbaruiTampilanLaporan(); // Render tabel dan diagramnya
+                });
+                </script>
+
+                <script>
+                                // 1. Database Laporan (Pastikan isinya 10 menu Sweet Bakery kamu)
+                let laporanPenjualan = {
+                    "Donat Manis": 0,
+                    "Macaroon Pelangi": 0,
+                    "Croissant Cokelat Almond": 0,
+                    "Roti Babka Nutella": 0,
+                    "Cromboloni Cokelat": 0,
+                    // Pastikan nama ini sama persis dengan yang ada di menu display
+                    "Dessert Tiramisu Premium": 0, 
+                    "Roti Hati Krim Stroberi": 0,
+                    "Roti Gulung Manis Mentega": 0,
+                    "Roti Krim Stroberi Lembut": 0,
+                    "Cupcake Choco Crunch": 0
+                };
+
+                // 2. Daftar Harga untuk kalkulasi struk
+                const hargaMenu = {
+                    "Donat Manis": 35000,
+                    "Macaroon Pelangi": 32000,
+                    "Croissant Cokelat Almond": 15000,
+                    "Roti Babka Nutella": 10000,
+                    "Cromboloni Cokelat": 10000,
+                    "Dessert Tiramisu Premium": 20000,
+                    "Roti Hati Krim Stroberi": 8000,
+                    "Roti Gulung Manis mentega": 8000,
+                    "Roti Krim Stroberi Lembut": 6000,
+                    "Cupcake Choco Crunch": 5000
+                };
+
+                // Variabel untuk menyimpan objek Chart.js
+                let diagramPenjualanObj;
+
+                function perbaruiDiagramGrafik() {
+                    // Pastikan elemen canvas di HTML kamu bernama id="chartPenjualan"
+                    const canvas = document.getElementById('chartPenjualan');
+                    if (!canvas) return;
+                    
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Ambil data terbaru
+                    const labelsProduk = Object.keys(laporanPenjualan);
+                    const dataJumlah = Object.values(laporanPenjualan);
+
+                    // Jika objek diagram sudah ada, update datanya langsung agar tidak tumpang tindih
+                    if (diagramPenjualanObj) {
+                        diagramPenjualanObj.data.labels = labelsProduk;
+                        diagramPenjualanObj.data.datasets[0].data = dataJumlah;
+                        diagramPenjualanObj.update();
+                    } else {
+                        // Buat diagram BAR baru untuk pertama kalinya
+                        diagramPenjualanObj = new Chart(ctx, {
+                            type: 'bar', // <--- GANTI JADI BAR AGAR LEBIH JELAS
+                            data: {
+                                labels: labelsProduk,
+                                datasets: [{
+                                    label: 'Jumlah Terjual (Unit)',
+                                    data: dataJumlah,
+                                    // Warna batang oranye khas Sweet Bakery kamu
+                                    backgroundColor: 'rgba(230, 126, 34, 0.8)', 
+                                    borderColor: 'rgba(211, 84, 0, 1)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: { stepSize: 1 } // Biar skalanya angka bulat (1, 2, 3...)
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+
+                function prosesCheckout() {
+                    // 1. Ambil data dari ID HTML lu yang asli
+                    const nama = document.getElementById('buyer-name') ? document.getElementById('buyer-name').value.trim() : "";
+                    const phone = document.getElementById('buyer-phone') ? document.getElementById('buyer-phone').value.trim() : "";
+                    const alamat = document.getElementById('buyer-address') ? document.getElementById('buyer-address').value.trim() : "";
+
+                    // 2. Validasi Keranjang
+                    if (keranjang.length === 0) {
+                        alert("Ups, keranjang Anda masih kosong. Silakan pilih menu terfavorit Anda terlebih dahulu!");
+                        return;
+                    }
+
+                    // 3. Validasi Form
+                    if (!nama || !phone || !alamat) {
+                        alert("Mohon lengkapi Data Pembeli (Nama, WhatsApp, dan Alamat) terlebih dahulu untuk memproses pesanan.");
+                        return;
+                    }
+
+                    // 4. Set tanggal struk
+                    const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute:'2-digit' };
+                    if(document.getElementById('struk-date')) {
+                        document.getElementById('struk-date').textContent = new Date().toLocaleDateString('id-ID', opsiTanggal) + " WIB";
+                    }
+
+                    // 5. Masukkan data ke Element Struk (Menyesuaikan ID modal struk lu)
+                    if(document.getElementById('st-name')) document.getElementById('st-name').textContent = nama;
+                    if(document.getElementById('st-phone')) document.getElementById('st-phone').textContent = phone;
+                    if(document.getElementById('st-address')) document.getElementById('st-address').textContent = alamat;
+
+                    // 6. Hitung Item & Masukkan ke Struk
+                    const stItemsContainer = document.getElementById('st-items');
+                    let totalHarga = 0;
+
+                    if (stItemsContainer) {
+                        stItemsContainer.innerHTML = "";
+                        keranjang.forEach(item => {
+                            const subtotal = item.harga * item.jumlah;
+                            totalHarga += subtotal;
+                            
+                            const row = `
+                                <div class="struk-row" style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                                    <span>${item.nama} (x${item.jumlah})</span>
+                                    <span>Rp ${subtotal.toLocaleString('id-ID')}</span>
+                                </div>
+                            `;
+                            stItemsContainer.innerHTML += row;
+
+                            // Update database tren laporan penjualan lu biar sinkron otomatis
+                            let namaBersih = item.nama.trim();
+                            if (typeof dataPenjualan !== 'undefined' && dataPenjualan.hasOwnProperty(namaBersih)) {
+                                dataPenjualan[namaBersih] += item.jumlah;
+                            }
+                        });
+                    }
+
+                    // 7. Hitung Total & QRIS DANA
+                    grandTotalGlobal = totalHarga;
+                    if(document.getElementById('st-total')) {
+                        document.getElementById('st-total').textContent = "Rp " + totalHarga.toLocaleString('id-ID');
+                    }
+
+                    const qrisAPI = `https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012012025010393102410=${totalHarga}`;
+                    if(document.getElementById('qris-image')) {
+                        document.getElementById('qris-image').src = qrisAPI;
+                    }
+
+                    // 8. Tutup Keranjang & Buka Modal Struk
+                    if(cartSidebar) cartSidebar.classList.remove('open');
+                    if(strukModal) strukModal.classList.add('open');
+
+                    // 9. Update tampilan data laporan (Biar grafiknya ikut berubah)
+                    try {
+                        if (typeof perbaruiTampilanLaporan === "function") perbaruiTampilanLaporan();
+                    } catch(e) {
+                        console.log("Fungsi refresh grafik belum siap.");
+                    }
+                }
+
+                window.onload = function() {
+                    tampilkanProduk(dataProduk);
+                    loadRatings();
+                    
+                    // Bungkus pengaman biar kalau fungsinya belum lu bikin, script lu gak ngambek dan bikin tombol checkout macet
+                    try {
+                        if (typeof handleVisitorCounter === "function") handleVisitorCounter();
+                        if (typeof inisialisasiDiagram === "function") inisialisasiDiagram();
+                    } catch (e) {
+                        console.log("Fungsi counter/diagram dilewati.");
+                    }
+                };
+                </script>
+                
+        </body>
+</html>
